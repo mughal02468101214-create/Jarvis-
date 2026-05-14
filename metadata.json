@@ -1,0 +1,6 @@
+{
+  "name": "JARVIS AI Manager",
+  "description": "A futuristic AI Personal Voice Assistant with smartphone control simulation, smart chat, and device status monitoring.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["voice_recognition", "ai_chat", "system_monitoring"]
+}

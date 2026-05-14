@@ -1,0 +1,63 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "User preferences and basic info",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "preferences": {
+          "type": "object",
+          "properties": {
+            "theme": { "type": "string", "enum": ["dark", "light", "futuristic"] },
+            "voice": { "type": "string" },
+            "language": { "type": "string", "enum": ["en-US", "ur-PK"] }
+          }
+        },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email"]
+    },
+    "Command": {
+      "title": "Voice Command",
+      "description": "Historical record of voice interactions",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "transcript": { "type": "string" },
+        "response": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "transcript", "response", "timestamp"]
+    },
+    "Reminder": {
+      "title": "Reminder",
+      "description": "Simulated user reminders",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "task": { "type": "string" },
+        "time": { "type": "string", "format": "date-time" },
+        "status": { "type": "string", "enum": ["pending", "completed"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "task", "time", "status"]
+    }
+  },
+  "firestore": {
+    "users/{userId}": {
+      "schema": "User",
+      "description": "Top-level user profiles"
+    },
+    "users/{userId}/commands/{commandId}": {
+      "schema": "Command",
+      "description": "Sub-collection for interactive history"
+    },
+    "users/{userId}/reminders/{reminderId}": {
+      "schema": "Reminder",
+      "description": "User's scheduled reminders"
+    }
+  }
+}
